@@ -1,0 +1,32 @@
+from util import generate_logo
+
+
+def test_return_type():
+    assert isinstance(generate_logo(5), list)
+
+
+def test_logo_not_empty():
+    assert len(generate_logo(5)) > 0
+
+
+def test_first_line():
+    logo = generate_logo(5)
+    assert logo[0].strip() == "H"
+
+
+def test_contains_h():
+    logo = generate_logo(5)
+    assert any("H" in line for line in logo)
+
+
+def test_number_of_lines():
+    thickness = 5
+    logo = generate_logo(thickness)
+    expected_lines = (
+        thickness
+        + (thickness + 1)
+        + ((thickness + 1) // 2)
+        + (thickness + 1)
+        + thickness
+    )
+    assert len(logo) == expected_lines
