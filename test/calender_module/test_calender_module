@@ -1,0 +1,21 @@
+from src.calender_module.util import find_day
+
+
+def test_sample_input():
+    assert find_day(8, 5, 2015) == "WEDNESDAY"
+
+
+def test_new_year():
+    assert find_day(1, 1, 2024) == "MONDAY"
+
+
+def test_independence_day():
+    assert find_day(8, 15, 2023) == "TUESDAY"
+
+
+def test_christmas():
+    assert find_day(12, 25, 2022) == "SUNDAY"
+
+
+def test_leap_day():
+    assert find_day(2, 29, 2024) == "THURSDAY"
